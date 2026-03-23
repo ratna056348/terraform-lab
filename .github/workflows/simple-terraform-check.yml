@@ -1,0 +1,63 @@
+name: 'Simple Terraform Validation'
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v2
+      with:
+        terraform_version: 1.5.0
+    
+    - name: Check formatting for day1
+      run: |
+        cd day1
+        terraform fmt -check
+    
+    - name: Validate day1
+      run: |
+        cd day1
+        terraform init
+        terraform validate
+    
+    - name: Check formatting for day2
+      run: |
+        cd day2
+        terraform fmt -check
+    
+    - name: Validate day2
+      run: |
+        cd day2
+        terraform init
+        terraform validate
+    
+    - name: Check formatting for day3
+      run: |
+        cd day3
+        terraform fmt -check
+    
+    - name: Validate day3
+      run: |
+        cd day3
+        terraform init
+        terraform validate
+    
+    - name: Check formatting for day4
+      run: |
+        cd day4
+        terraform fmt -check
+    
+    - name: Validate day4
+      run: |
+        cd day4
+        terraform init
+        terraform validate

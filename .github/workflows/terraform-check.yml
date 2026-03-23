@@ -1,0 +1,66 @@
+name: 'Terraform Validation'
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  terraform:
+    name: 'Terraform Format, Validate, and Plan'
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v2
+      with:
+        terraform_version: 1.5.0
+    
+    - name: Terraform Format
+      run: terraform fmt -recursive -check
+      continue-on-error: false
+    
+    - name: Terraform Init
+      run: |
+        for dir in day1 day2 day3 day4; do
+          echo "Initializing $dir..."
+          cd $dir
+          terraform init
+          cd ..
+        done
+    
+    - name: Terraform Validate
+      run: |
+        for dir in day1 day2 day3 day4; do
+          echo "Validating $dir..."
+          cd $dir
+          terraform validate
+          cd ..
+        done
+    
+    - name: Terraform Plan
+      run: |
+        for dir in day1 day2 day3 day4; do
+          echo "Planning $dir..."
+          cd $dir
+          terraform plan -out=tfplan
+          cd ..
+        done
+    
+    - name: Upload Terraform Plan
+      uses: actions/upload-artifact@v3
+      with:
+        name: terraform-plans
+        path: |
+          day1/tfplan
+          day2/tfplan
+          day3/tfplan
+          day4/tfplan
